@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shuttle gate engine: results dashboard</title>
+<style>
+:root{color-scheme:light;--bg:#eef1f4;--panel:#fff;--ink:#17232f;--mute:#566575;--base:#8b99a8;--entry:#0b6e8f;--sign:#ffd23f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a23;--panel:#1a2531;--ink:#e8eef4;--mute:#9fb0c0;--base:#66788a;--entry:#4cc3e6}}
+body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:960px;margin:auto;padding:24px 16px}
+h1{margin:0;font-size:28px}h2{font-size:18px;margin:0 0 12px}
+section{background:var(--panel);padding:20px;border-radius:8px;margin-top:16px}
+button{font:inherit;padding:6px 14px;margin:0 6px 6px 0;border:1px solid var(--base);border-radius:4px;background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:#17232f;font-weight:600}
+.kpis{display:flex;flex-wrap:wrap;gap:32px}.kpis b{display:block;font-size:32px}.kpis span,p{color:var(--mute)}
+.row{display:grid;grid-template-columns:80px 1fr 110px;gap:8px;align-items:center;margin:8px 0}
+.bar{height:22px;border-radius:3px;min-width:2px}
+.gates{display:flex;flex-wrap:wrap;gap:8px}
+.gate{padding:10px 16px;border-radius:4px;background:var(--sign);color:#17232f;text-align:center}
+.gate.none{background:var(--base)}
+</style></head><body><main>
+<h1>Shuttle gate engine</h1>
+<p>Measured results on an Intel i5-11260H, 15.73 GB RAM, Windows 11. Baseline uses the same rules without indexes.</p>
+<div id="filters"></div>
+<section><div class="kpis" id="kpis"></div></section>
+<section><h2 id="title"></h2><div id="chart"></div></section>
+<section><h2>Rush track: full briefs, 10,000-person data</h2><div id="rush"></div></section>
+<section><h2>Mira’s gate over the morning (10,000-person data)</h2><div class="gates" id="gates"></div></section>
+</main><script>
+// [baseline, entry] pairs. p95 for shuttle is sampled; see SUBMISSION.md.
+const D={
+ "1,000":{total:{Shuttle:[10.51,.20],People:[.019,.010],Memory:[.183,.046],Context:[.013,.009]},
+  mem:{Shuttle:[34.1,37.1],People:[19.8,20.1],Memory:[21.2,21.7],Context:[20.2,20.4]},
+  p95:{Shuttle:[16.8454,.1352],People:[.3043,.0018],Memory:[.2074,.0155],Context:[.2389,.0593]}},
+ "10,000":{total:{Shuttle:[1163.35,1.66],People:[2.035,.074],Memory:[23.187,.620],Context:[.578,.065]},
+  mem:{Shuttle:[158.2,188.6],People:[29.3,32.9],Memory:[42.1,45.9],Context:[34.6,34.6]},
+  p95:{Shuttle:[166.2141,.0930],People:[2.6857,.0048],Memory:[2.8216,.0418],Context:[3.1582,.0653]}}};
+const M={total:["Total run time","s"],mem:["Peak memory","MiB"],p95:["Warm p95 lookup","ms"]};
+let size="10,000",metric="total",track="Shuttle";
+const $=id=>document.getElementById(id);
+const bar=(name,v,max,unit,color)=>`<div class="row"><span>${name}</span><div><div class="bar" style="width:${v/max*100}%;background:var(--${color})"></div></div><span>${v.toLocaleString("en",{maximumFractionDigits:4})} ${unit}</span></div>`;
+function draw(){
+ $("filters").innerHTML=[["size",Object.keys(D),size,k=>k+" people"],["track",Object.keys(D[size].total),track,k=>k],["metric",Object.keys(M),metric,k=>M[k][0]]]
+  .map(([g,keys,on,label])=>`<div>${keys.map(k=>`<button data-g="${g}" data-k="${k}" aria-pressed="${k===on}">${label(k)}</button>`).join("")}</div>`).join("");
+ const [b,e]=D[size][metric][track],[name,unit]=M[metric],max=Math.max(b,e);
+ const r=b/e,change=metric==="mem"?[(e-b).toFixed(1)+" MiB","extra memory with indexes"]:[r.toFixed(r<10?1:0)+"×","faster with indexes"];
+ $("kpis").innerHTML=[[`${b} ${unit}`,"Baseline"],[`${e} ${unit}`,"Indexed"],change].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+ $("title").textContent=`${name}: ${track}, ${size} people`;
+ $("chart").innerHTML=bar("Baseline",b,max,unit,"base")+bar("Indexed",e,max,unit,"entry");
+}
+$("filters").onclick=ev=>{const {g,k}=ev.target.dataset;if(!g)return;
+ if(g==="size")size=k;else if(g==="track")track=k;else metric=k;
+ draw();document.querySelector(`[data-g="${g}"][data-k="${k}"]`).focus()};
+$("rush").innerHTML=bar("24 workers",4791,9800,"of 9,800","entry")+bar("20 workers",3530,9800,"of 9,800","base");
+$("gates").innerHTML=[["08:43",4],["08:52"],["08:53",7],["08:54",7],["09:00",7],["09:03",7]]
+ .map(([t,g])=>`<div class="gate${g?"":" none"}"><b>${g?"Gate "+g:"Ask desk"}</b><br>${t}</div>`).join("");
+draw();
+</script></body></html>
