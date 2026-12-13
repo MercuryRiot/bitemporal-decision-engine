@@ -17,6 +17,19 @@ Each question gives a time and the person asking. The answer has four parts:
 3. **Decision:** give a gate only if the approved transport sheet and the confirmed marshal record agree. Otherwise, ask the transport desk.
 4. **Note:** include the latest personal note only if it has started and has not been forgotten.
 
+```mermaid
+flowchart TD
+    A[Question + time] --> B{Exactly one employee?}
+    B -- no --> N[All four parts null]
+    B -- yes --> C{Valid trip ticket?}
+    C -- no --> X[No decision or note]
+    C -- yes --> D{Sheet and marshal agree?}
+    D -- yes --> G[Show gate]
+    D -- no --> T[Ask transport desk]
+    G --> E[Add eligible note]
+    T --> E
+```
+
 Future, draft and access-ended records are ignored.
 
 ## Example: Mira's morning (10,000-person data)
@@ -58,6 +71,14 @@ Intel i5-11260H, 15.73 GB RAM, Windows 11.
 |       10,000 | Indexed  |          1.66 |             188.6 | 20.00/20 |
 
 Indexes use more memory in exchange for much faster lookups.
+
+```mermaid
+xychart-beta
+    title "10,000 employees: total seconds"
+    x-axis [Baseline, Indexed]
+    y-axis "Seconds" 0 --> 1200
+    bar [1163.35, 1.66]
+```
 
 ## Practice tracks
 
