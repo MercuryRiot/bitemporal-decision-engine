@@ -1,0 +1,33 @@
+===== people 1000 =====
+
+(org, state, active) counts:
+   ('TW', 'invite', False) 20
+   ('TW', 'member', False) 20
+   ('TW', 'member', True) 980
+   ('TW', 'orphan', False) 20
+   ('ZZ', 'member', True) 20
+
+preview: 'PRIYA RAO' on R017 -> match U00801
+after deactivating U00801: action=none user=None (re-resolved at send time)
+
+===== memory 1000 =====
+
+cached answer rechecked when a forget/revoke arrives:
+   {'q': 'q29d3e5de3f3e', 'fact': 'f6174e6ecaa81', 'at': '08:58', 'forgot_at': '08:54', 'revoked_at': None} (text of the suppressed note is never printed)
+
+===== context 1000 =====
+
+print: q145b011183ef gate=2 reason=docs and board agree
+  evidence: ['s57a3c1d5f158', 'sa1d56c0a03e0'] | packed: ['sa1d56c0a03e0', 's57a3c1d5f158', 'sdd74e773e40c'] | units: 694 / 800
+
+hold: qfb49e6008033 gate=None reason=board confirmation missing
+  evidence: ['s84cb457b0708'] | packed: ['s84cb457b0708'] | units: 270 / 800
+
+===== rush 1000 =====
+
+timeline for U00069 (opened the page, first attempt fails):
+   {'user': 'U00069', 'worker': 0, 'start_ms': 0, 'mode': 'full', 'gate': None}
+   {'user': 'U00069', 'worker': 10, 'start_ms': 2400, 'mode': 'full', 'gate': None}
+brief: Route R002: we're still checking your gate. Dispatch has not cleared this route yet, so please ask the transport desk.
+model calls: {'calls': 0, 'cache_hits': 0, 'source': 'template', 'reason': 'USE_LLM is not 1'}
+

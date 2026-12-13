@@ -1,0 +1,30 @@
+people 1000 baseline: track=people impl=baseline load=0.004s total=0.019s peak=19.8MiB {'index_s': 0.0, 'rows_inspected_per_lookup': 1060.0} | warm_p95=0.3043ms (100 queries x 5 passes)
+   check: PASS
+people 1000 entry: track=people impl=entry load=0.007s total=0.010s peak=20.1MiB {'index_s': 0.0014, 'rows_inspected_per_lookup': 1.43} | warm_p95=0.0018ms (100 queries x 5 passes)
+   check: PASS
+people 10000 baseline: track=people impl=baseline load=0.042s total=2.035s peak=29.3MiB {'index_s': 0.0, 'rows_inspected_per_lookup': 10600.0} | warm_p95=2.6857ms (300 queries x 5 passes)
+   check: PASS
+people 10000 entry: track=people impl=entry load=0.050s total=0.074s peak=32.9MiB {'index_s': 0.0148, 'rows_inspected_per_lookup': 1.43} | warm_p95=0.0048ms (300 queries x 5 passes)
+   check: PASS
+memory 1000 baseline: track=memory impl=baseline load=0.012s total=0.183s peak=21.2MiB {'index_s': 0.0} | warm_p95=0.2074ms (300 queries x 5 passes)
+   check: PASS
+memory 1000 entry: track=memory impl=entry load=0.008s total=0.046s peak=21.7MiB {'index_s': 0.0004, 'cache_hits': 0, 'rechecks_that_dropped_a_source': 20} | warm_p95=0.0155ms (300 queries x 5 passes)
+   check: PASS
+memory 10000 baseline: track=memory impl=baseline load=0.078s total=23.187s peak=42.1MiB {'index_s': 0.0} | warm_p95=2.8216ms (300 queries x 5 passes)
+   check: PASS
+memory 10000 entry: track=memory impl=entry load=0.086s total=0.620s peak=45.9MiB {'index_s': 0.0072, 'cache_hits': 0, 'rechecks_that_dropped_a_source': 200} | warm_p95=0.0418ms (300 queries x 5 passes)
+   check: PASS
+context 1000 baseline: track=context impl=baseline load=0.009s total=0.013s peak=20.2MiB {'index_s': 0.0, 'prints': 9} | warm_p95=0.2389ms (20 queries x 5 passes)
+   check: PASS
+context 1000 entry: track=context impl=entry load=0.006s total=0.009s peak=20.4MiB {'index_s': 0.0006, 'prints': 9} | warm_p95=0.0593ms (20 queries x 5 passes)
+   check: PASS
+context 10000 baseline: track=context impl=baseline load=0.071s total=0.578s peak=34.6MiB {'index_s': 0.0, 'prints': 81} | warm_p95=3.1582ms (200 queries x 5 passes)
+   check: PASS
+context 10000 entry: track=context impl=entry load=0.052s total=0.065s peak=34.6MiB {'index_s': 0.0028, 'prints': 81} | warm_p95=0.0653ms (200 queries x 5 passes)
+   check: PASS
+rush 1000 entry: track=rush impl=entry load=0.006s total=0.023s peak=19.9MiB {'workers': 24, 'full_deliveries': 980, 'full_share': 1.0, 'last_ms': 50400, 'feasible': True}
+   check: PASS
+rush 10000 entry: track=rush impl=entry load=0.058s total=0.419s peak=34.0MiB {'workers': 24, 'full_deliveries': 4791, 'full_share': 0.489, 'last_ms': 300000, 'feasible': True}
+   check: PASS
+rush 10000 20 workers: track=rush impl=entry load=0.054s total=0.423s peak=33.1MiB {'workers': 20, 'full_deliveries': 3530, 'full_share': 0.36, 'last_ms': 300000, 'feasible': True}
+   check: p95 293950 ms | last 300000 ms | 0 late | 0 open requests missed target | PASS
