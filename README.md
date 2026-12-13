@@ -17,15 +17,28 @@ Each question gives a time and the person asking. The answer has four parts:
 3. **Decision:** give a gate only if the approved transport sheet and the confirmed marshal record agree. Otherwise, ask the transport desk.
 4. **Note:** include the latest personal note only if it has started and has not been forgotten.
 
+```mermaid
+flowchart TD
+    A[Question + time] --> B{Exactly one employee?}
+    B -- no --> N[All four parts null]
+    B -- yes --> C{Valid trip ticket?}
+    C -- no --> X[No decision or note]
+    C -- yes --> D{Sheet and marshal agree?}
+    D -- yes --> G[Show gate]
+    D -- no --> T[Ask transport desk]
+    G --> E[Add eligible note]
+    T --> E
+```
+
 Future, draft and access-ended records are ignored.
 
 ## Example: Mira's morning (10,000-person data)
 
-| Time | Gate | Why |
-| --- | --- | --- |
-| 08:43 | 4 | Sheet and marshal agree |
-| 08:52 | none | New sheet, no matching confirmation yet |
-| 08:53 onward | 7 | Sheet and marshal agree again |
+| Time         | Gate | Why                                     |
+| ------------ | ---- | --------------------------------------- |
+| 08:43        | 4    | Sheet and marshal agree                 |
+| 08:52        | none | New sheet, no matching confirmation yet |
+| 08:53 onward | 7    | Sheet and marshal agree again           |
 
 ## Run
 
@@ -38,30 +51,38 @@ python shuttle.py data/10000/shuttle --demo
 python shuttle.py data/10000/shuttle --why x79d029af5305
 ```
 
-| Flag | Purpose |
-| --- | --- |
-| `--out` | Write answers as JSON Lines |
-| `--demo` | Timeline, rejected records, repeated message and live update |
-| `--why` | Records used and rejected for one question |
-| `--stats` | Run time and peak memory |
-| `--baseline` | Same rules without indexes |
+| Flag         | Purpose                                                      |
+| ------------ | ------------------------------------------------------------ |
+| `--out`      | Write answers as JSON Lines                                  |
+| `--demo`     | Timeline, rejected records, repeated message and live update |
+| `--why`      | Records used and rejected for one question                   |
+| `--stats`    | Run time and peak memory                                     |
+| `--baseline` | Same rules without indexes                                   |
 
 ## Results
 
 Intel i5-11260H, 15.73 GB RAM, Windows 11.
 
-| Company size | Approach | Total seconds | Peak memory (MiB) | Checker |
-| ---: | --- | ---: | ---: | ---: |
-| 1,000 | Baseline | 10.51 | 34.1 | 20.00/20 |
-| 1,000 | Indexed | 0.20 | 37.1 | 20.00/20 |
-| 10,000 | Baseline | 1163.35 | 158.2 | 20.00/20 |
-| 10,000 | Indexed | 1.66 | 188.6 | 20.00/20 |
+| Company size | Approach | Total seconds | Peak memory (MiB) |  Checker |
+| -----------: | -------- | ------------: | ----------------: | -------: |
+|        1,000 | Baseline |         10.51 |              34.1 | 20.00/20 |
+|        1,000 | Indexed  |          0.20 |              37.1 | 20.00/20 |
+|       10,000 | Baseline |       1163.35 |             158.2 | 20.00/20 |
+|       10,000 | Indexed  |          1.66 |             188.6 | 20.00/20 |
+
+```mermaid
+xychart-beta
+    title "Total seconds: baseline 1163.35, indexed 1.66"
+    x-axis [Baseline, Indexed]
+    y-axis "Seconds" 0 --> 1200
+    bar [1163.35, 1.66]
+```
+
+[Interactive results dashboard](https://mercuryriot.github.io/bitemporal-decision-engine/)
 
 Indexes use more memory in exchange for much faster lookups.
 
 ## Architecture
-
-[Interactive results dashboard](https://mercuryriot.github.io/bitemporal-decision-engine/)
 
 ```mermaid
 flowchart TD
@@ -93,12 +114,12 @@ flowchart TD
 
 `python run_all.py` runs four smaller exercises.
 
-| Track | File | Task |
-| --- | --- | --- |
-| People | `track_people.py` | Pick the right recipient among shared names, or ask |
-| Memory | `track_memory.py` | Answer about past plans without restoring deleted notes |
-| Context | `track_context.py` | Decide print or hold within a size budget |
-| Rush | `track_rush.py` | Schedule briefs on 24 workers, with retries and deadlines |
+| Track   | File               | Task                                                      |
+| ------- | ------------------ | --------------------------------------------------------- |
+| People  | `track_people.py`  | Pick the right recipient among shared names, or ask       |
+| Memory  | `track_memory.py`  | Answer about past plans without restoring deleted notes   |
+| Context | `track_context.py` | Decide print or hold within a size budget                 |
+| Rush    | `track_rush.py`    | Schedule briefs on 24 workers, with retries and deadlines |
 
 ## Testing
 
@@ -107,13 +128,13 @@ flowchart TD
 
 ## Project layout
 
-| Path | Contents |
-| --- | --- |
-| `shuttle.py`, `demo.py` | Main solution and demo |
+| Path                                    | Contents                   |
+| --------------------------------------- | -------------------------- |
+| `shuttle.py`, `demo.py`                 | Main solution and demo     |
 | `practice.py`, `track_*.py`, `bench.py` | Practice tracks and timing |
-| `llm.py` | Optional model wording |
-| `data/`, `practice/`, `output/` | Inputs and saved results |
-| `SUBMISSION.md` | Submission note |
+| `llm.py`                                | Optional model wording     |
+| `data/`, `practice/`, `output/`         | Inputs and saved results   |
+| `SUBMISSION.md`                         | Submission note            |
 
 ## Optional model use
 
